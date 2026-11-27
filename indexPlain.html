@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafetería de especialidades | Plain</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #29231f;
+        background: #f7f4ef;
+      }
+      body { margin: 0; }
+      #body { max-width: 760px; margin: 0 auto; padding: 3rem 1rem; }
+      header { margin-bottom: 1.5rem; }
+      header p {
+        color: #74695f;
+        text-transform: uppercase;
+        font-size: .8rem;
+        letter-spacing: .08em;
+      }
+      h1, h2, h3 { margin-top: 0; }
+      .panel {
+        margin-top: 1rem;
+        padding: 1.25rem;
+        border: 1px solid #d8cec4;
+        border-radius: .75rem;
+        background: #fff;
+      }
+      .form-fields { display: grid; gap: .75rem; }
+      .form-fields label { font-weight: 600; display: block; margin-bottom: .25rem; }
+      .form-fields input, .form-fields select {
+        box-sizing: border-box;
+        width: 100%;
+        padding: .65rem;
+        border: 1px solid #b9ada2;
+        border-radius: .4rem;
+        font: inherit;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+      button {
+        padding: .65rem 1rem;
+        border: 1px solid #795548;
+        border-radius: .4rem;
+        background: #795548;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover { background: #5d4037; }
+      .report {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .6rem 1rem;
+        margin-top: 1.25rem;
+        margin-bottom: 0;
+      }
+      .report dt { color: #74695f; }
+      .report dd { margin: 0; font-weight: 700; }
+      #body_salidaBebidas {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid #d8cec4;
+        line-height: 1.6;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main id="body">
+      <header>
+        <p>Cafetería de especialidades</p>
+        <h1>Control de ventas</h1>
+      </header>
+
+      <section class="panel">
+        <h2>Registrar venta</h2>
+        <div class="actions">
+          <button id="body_btNuevaBebidaFria" type="button">Nueva bebida fría</button>
+          <button id="body_btNuevoCafeCaliente" type="button">Nuevo café caliente</button>
+        </div>
+
+        <div id="body_salidaBebidas"></div>
+
+        <dl class="report">
+          <dt>Monto total de ventas</dt>
+          <dd>$<span id="body_lblMontoTotalVentas">0.00</span></dd>
+          <dt>Bebidas con precio mayor a $4</dt>
+          <dd id="body_lblTotalBebidasMasDe4">0</dd>
+          <dt>Promedio de Azucar por Bebida</dt>
+          <dd><span id="body_lblPromAzucarBebida">0.00</span>g</dd>
+        </dl>
+      </section>
+
+      <section id="bebida" class="panel" hidden>
+        <h3>Registrar Bebida</h3>
+        <div class="form-fields">
+          <div>
+            <label for="bebida_inNombre">Nombre:</label>
+            <input type="text" id="bebida_inNombre" />
+          </div>
+           <div>
+            <label for="bebida_inPrecio">Precio Base:</label>
+            <input type="number" id="bebida_inPrecio" step="0.01" />
+          </div>
+          <div>
+            <label for="bebida_inExtra" id="bebida_lblExtra">Extra:</label>
+            <select id="bebida_inExtra">
+              <option value="no">No</option>
+              <option value="si">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="bebida_btAceptar" type="button">Aceptar</button>
+          <button id="bebida_btCancelar" type="button">Cancelar</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import cBebida from "./dist/controllers/cBebida.js";
+      import cCafeteria from "./dist/controllers/cCafeteria.js";
+      import vBebidaPlain from "./dist/views/vBebidaPlain.js";
+      import vCafeteriaPlain from "./dist/views/vCafeteriaPlain.js";
+
+      const vistaBebida = new vBebidaPlain();
+      const vistaCafeteria = new vCafeteriaPlain();
+
+      new cCafeteria(
+        vistaCafeteria,
+        new cBebida(vistaBebida),
+      );
+    </script>
+  </body>
+</html>

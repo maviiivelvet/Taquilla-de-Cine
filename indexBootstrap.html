@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafetería de especialidades | Bootstrap</title>
+    <!-- CSS de Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    >
+  </head>
+  <body class="bg-light">
+    <main id="Cafeteria" class="container py-5" style="max-width: 760px;">
+      <header class="mb-4">
+        <p class="text-uppercase text-muted small mb-1" style="letter-spacing: .08em;">
+          Cafetería de especialidades
+        </p>
+        <h1 class="fw-bold">Control de ventas</h1>
+      </header>
+
+      <!-- Panel Principal (vCafeteriaBootstrap) -->
+      <section class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 card-title mb-3">Registrar venta</h2>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <button id="body_btNuevaBebidaFria" type="button" class="btn btn-outline-primary">
+              Nueva bebida fría
+            </button>
+            <button id="body_btNuevoCafeCaliente" type="button" class="btn btn-primary">
+              Nuevo café caliente
+            </button>
+          </div>
+
+          <!-- Contenedor donde se reporta cada bebida procesada -->
+          <div id="body_salidaBebidas" class="border-top pt-3 mb-3"></div>
+
+          <!-- Totales de la cafetería -->
+          <dl class="row mb-0 border-top pt-3">
+            <dt class="col-8 text-muted fw-normal">Monto total de ventas</dt>
+            <dd class="col-4 text-end fw-bold">$<span id="body_lblMontoTotalVentas">0.00</span></dd>
+
+            <dt class="col-8 text-muted fw-normal">Bebidas con precio mayor a $4</dt>
+            <dd id="body_lblTotalBebidasMasDe4" class="col-4 text-end fw-bold">0</dd>
+
+            <dt class="col-8 text-muted fw-normal">Promedio de Azucar por Bebida</dt>
+            <dd class="col-4 text-end fw-bold"><span id="body_lblPromAzucarBebida">0.00</span>g</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Modal de Registro de Bebida (vBebidaBootstrap) -->
+      <div class="modal fade" id="bebida" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="modal-title h5">Registrar Bebida</h3>
+              <button type="button" class="btn-close" id="bebida_btCerrarX" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="bebida_inNombre" class="form-label fw-semibold">Nombre:</label>
+                <input type="text" class="form-control" id="bebida_inNombre" />
+              </div>
+              <div class="mb-3">
+                <label for="bebida_inPrecio" class="form-label fw-semibold">Precio Base:</label>
+                <input type="number" class="form-control" id="bebida_inPrecio" step="0.01" />
+              </div>
+              <div class="mb-3">
+                <label for="bebida_inExtra" id="bebida_lblExtra" class="form-label fw-semibold">Extra:</label>
+                <select class="form-select" id="bebida_inExtra">
+                  <option value="no">No</option>
+                  <option value="si">Sí</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" id="bebida_btCancelar">Cancelar</button>
+              <button type="button" class="btn btn-primary" id="bebida_btAceptar">Aceptar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bundle JS de Bootstrap 5 (obligatorio antes de tu script para que exista globalmente `bootstrap.Modal`) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Tu módulo principal instanciando las vistas Bootstrap -->
+    <script type="module">
+      import cBebida from "./dist/controllers/cBebida.js";
+      import cCafeteria from "./dist/controllers/cCafeteria.js";
+      import vBebidaBootstrap from "./dist/views/vBebidaBootstrap.js";
+      import vCafeteriaBootstrap from "./dist/views/vCafeteriaBoostrap.js";
+
+      const vistaBebida = new vBebidaBootstrap();
+      const vistaCafeteria = new vCafeteriaBootstrap();
+
+      new cCafeteria(
+        vistaCafeteria,
+        new cBebida(vistaBebida),
+      );
+    </script>
+  </body>
+</html>
